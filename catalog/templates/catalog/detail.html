@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<div class="grid md:grid-cols-2 gap-8">
+  <div>
+    <div class="aspect-[4/5] rounded-2xl bg-black/30 border border-white/10 overflow-hidden"></div>
+    {% if product.video and product.video.file %}
+    <video class="w-full mt-4 rounded-lg" controls src="{{ product.video.file.url }}"></video>
+    {% endif %}
+  </div>
+  <div>
+    <h1 class="text-3xl font-extrabold mb-2">{{ product.name }}</h1>
+    <div class="text-white/60 mb-4">SKU: {{ product.sku }}</div>
+    <div class="text-2xl font-bold">${{ product.get_price_after_discount|floatformat:2 }}</div>
+    {% if product.discount_percent or product.discount_fixed %}
+      <div class="text-white/50 line-through">${{ product.price }}</div>
+    {% endif %}
+    <form method="post" action="#" class="mt-6 space-y-3">
+      {% csrf_token %}
+      <div>
+        <label class="block text-sm text-white/70 mb-1">Size</label>
+        <select class="bg-black/40 border border-white/10 rounded-lg px-3 py-2 w-full">
+          <option>Choose size</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm text-white/70 mb-1">Color</label>
+        <select class="bg-black/40 border border-white/10 rounded-lg px-3 py-2 w-full">
+          <option>Choose color</option>
+        </select>
+      </div>
+      <div class="flex items-center gap-3">
+        <input type="number" min="1" value="1" class="bg-black/40 border border-white/10 rounded-lg px-3 py-2 w-24">
+        <button class="btn btn-primary fire-hover">Add to Cart</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
